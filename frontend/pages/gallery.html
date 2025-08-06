@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Set to 2 images per row */
+            gap: 10px;
+            padding: 20px;
+        }
+        @media (min-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr); /* Change to 3 images per row on larger screens */
+            }
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: rgb(171, 171, 238); /* Set title color to blue */
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-center my-4">Image Gallery</h1>
+    <div class="gallery">
+        <img src="../images/services/wedding.jpg" alt="Wedding Planning">
+        <img src="../images/services/corporate.jpg" alt="Corporate Events">
+        <img src="../images/services/social.jpg" alt="Social Gatherings">
+        <img src="../images/about/about-hero.jpg" alt="About Us Hero">
+        <img src="../images/about/company-values.jpg" alt="Our Company Values">
+        <img src="../images/events/event1.jpg" alt="Tech Conference">
+        <!-- Add more images as needed -->
+    </div>
+</body>
+</html>

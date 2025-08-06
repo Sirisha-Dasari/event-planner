@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - EventPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('../../images/contact/contact.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; /* This will create a parallax effect */
+            padding: 150px 0 80px;
+            color: white;
+            position: relative;
+        }
+
+        /* Enhance text visibility against the wooden background */
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            max-width: 600px;
+        }
+
+        /* Add a subtle overlay to ensure text readability */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .contact-info i {
+            color: #007bff;
+            margin-right: 10px;
+            font-size: 20px;
+            width: 25px;
+        }
+
+        .map-container {
+            height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            margin-bottom: 30px;
+        }
+
+        .footer h5 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #007bff;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.15);
+        }
+
+        .btn-submit {
+            padding: 12px 30px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+        }
+
+        .alert {
+            border-radius: 10px;
+            padding: 15px 20px;
+        }
+
+        .spinner-border {
+            margin-left: 8px;
+            display: none;
+        }
+
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .contact-section {
+                padding: 40px 0;
+            }
+            
+            .contact-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        .branch-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .branch-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .branch-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .branch-card:hover .branch-image img {
+            transform: scale(1.1);
+        }
+
+        .branch-info {
+            padding: 20px;
+        }
+
+        .branch-info h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .branch-info p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .branch-info i {
+            color: #007bff;
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        /* Animation for branch cards */
+        .branch-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .branch-card:nth-child(1) { animation-delay: 0.2s; }
+        .branch-card:nth-child(2) { animation-delay: 0.4s; }
+        .branch-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .branch-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        .branch-selector {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .branch-btn {
+            background: white;
+            border: 2px solid #007bff;
+            color: #007bff;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .branch-btn:hover,
+        .branch-btn.active {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .branch-card.highlight {
+            border: 2px solid #007bff;
+            transform: translateY(-10px);
+        }
+
+        .branch-details {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .working-hours {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .working-hours h5 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: #007bff;
+            font-size: 28px;
+        }
+
+        .navbar-brand:hover {
+            color: #007bff;
+        }
+
+        .nav-item {
+            margin: 0 5px;
+        }
+
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, 
+        .nav-link.active {
+            color: #007bff;
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: white;
+                padding: 15px;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                margin-top: 10px;
+            }
+
+            .nav-item {
+                margin: 5px 0;
+            }
+
+            .nav-link {
+                text-align: center;
+            }
+        }
+
+        /* Navbar Toggle Button */
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Add to your existing styles */
+        .quick-contact {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+        }
+
+        .quick-contact-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .quick-contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+        }
+
+        .quick-contact-options {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .quick-contact-options.show {
+            display: block;
+        }
+
+        .quick-contact-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .quick-contact-option:hover {
+            background: #f8f9fa;
+            color: #007bff;
+        }
+
+        .quick-contact-option i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Enhanced Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .auth-buttons .btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+        }
+
+        .auth-buttons .btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .auth-buttons .btn:hover::after {
+            left: 100%;
+        }
+
+        .modal.fade .modal-dialog {
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show .modal-dialog {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,123,255,0.1);
+        }
+
+        /* Enhanced contact section animations */
+        .branch-card {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .branch-card:hover {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .contact-info i {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .social-links a {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .social-links a:nth-child(2) { animation-delay: 0.2s; }
+        .social-links a:nth-child(3) { animation-delay: 0.4s; }
+        .social-links a:nth-child(4) { animation-delay: 0.6s; }
+
+        /* Updated styles for branch details */
+        .branch-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .branch-cards-container {
+            height: 450px;
+            overflow-y: auto;
+        }
+
+        .branch-detail-card {
+            display: none;
+        }
+
+        .branch-detail-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .branch-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .branch-info i {
+            width: 20px;
+            color: #007bff;
+        }
+
+        .working-hours ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        .working-hours ul li:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Branch selector styling */
+        .branch-selector {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .branch-btn {
+            background: white;
+            border: 2px solid #007bff;
+            color: #007bff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .branch-btn.active {
+            background: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 991px) {
+            .map-container {
+                height: 350px;
+                margin-bottom: 30px;
+            }
+
+            .branch-cards-container {
+                height: auto;
+            }
+        }
+
+        /* Section Title Styles (matching index.html) */
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('../../images/contact/contact.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; /* This will create a parallax effect */
+            padding: 150px 0 80px;
+            color: white;
+            position: relative;
+        }
+
+        /* Enhance text visibility against the wooden background */
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            max-width: 600px;
+        }
+
+        /* Add a subtle overlay to ensure text readability */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section img {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .hero-section img:hover {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        /* Branch Section */
+        .branch-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        /* Map Styles */
+        .map-wrapper {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-container {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Branch Selector */
+        .branch-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .branch-btn {
+            padding: 10px 20px;
+            border: 2px solid #007bff;
+            background: white;
+            color: #007bff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .branch-btn.active {
+            background: #007bff;
+            color: white;
+        }
+
+        /* Branch Cards */
+        .branch-detail-card {
+            display: none;
+        }
+
+        .branch-detail-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .branch-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .branch-info i {
+            color: #007bff;
+            width: 20px;
+        }
+
+        .working-hours ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 991px) {
+            .map-container {
+                height: 300px;
+                margin-bottom: 30px;
+            }
+
+            .branch-selector {
+                flex-wrap: wrap;
+            }
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: auto;
+            background-color: #f8f9fa; /* Fallback background color */
+        }
+        .image-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Updated Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">
+                    <i class="fas fa-calendar-check"></i> EventPro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link register-btn" href="register.html">Register</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Quick Contact Button -->
+    <div class="quick-contact">
+        <div class="quick-contact-btn">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="quick-contact-options">
+            <a href="tel:+919347069366" class="quick-contact-option">
+                <i class="fas fa-phone"></i>
+                Call Us
+            </a>
+            <a href="https://wa.me/919347069366" class="quick-contact-option">
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp
+            </a>
+            <a href="mailto:info@eventpro.com" class="quick-contact-option">
+                <i class="fas fa-envelope"></i>
+                Email
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold">Contact Us</h1>
+                    <p class="lead">Get in touch with our event planning experts</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="../images/contact/contact.jpg" alt="Contact Us" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="row">
+                        <!-- Contact Information -->
+                        <div class="col-md-4 mb-4 fade-in">
+                            <div class="contact-card">
+                                <h3 class="mb-4">Contact Info</h3>
+                                <div class="contact-info">
+                                    <p><i class="fas fa-map-marker-alt"></i> 123 Event Street, Mumbai, India</p>
+                                    <p><i class="fas fa-phone"></i> +91 934 706 9366</p>
+                                    <p><i class="fas fa-envelope"></i> info@eventpro.com</p>
+                                </div>
+                                <div class="social-links text-center">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Form -->
+                        <div class="col-md-8 fade-in">
+                            <div class="contact-card">
+                                <form id="contactForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="name" class="form-label">Your Name</label>
+                                            <input type="text" class="form-control" id="name" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">Subject</label>
+                                        <input type="text" class="form-control" id="subject" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-submit">
+                                            <span class="button-text">Send Message</span>
+                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="alertContainer" class="mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="branch-section">
+    <div class="container">
+        <h2 class="text-center mb-4">Our Branches</h2>
+        <div class="map-container mb-4">
+            <div id="map"></div>
+        </div>
+           
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 footer-content">
+                    <h5>About EventPro</h5>
+                    <p>We specialize in creating unforgettable events that leave lasting impressions. Our team of experts ensures every detail is perfect.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 footer-content">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-content">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Event Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 934 706 9366</li>
+                        <li><i class="fas fa-envelope"></i> info@eventpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/contact.js"></script> <!-- Corrected script tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map
+            const map = L.map('map').setView([20.5937, 78.9629], 5);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Branch locations
+            const branches = {
+                mumbai: {
+                    coords: [19.0760, 72.8777],
+                    name: 'Mumbai Branch',
+                    address: '123 Event Street, Andheri West, Mumbai',
+                    phone: '+91 934 706 9366',
+                    email: 'mumbai@eventpro.com'
+                },
+                delhi: {
+                    coords: [28.6139, 77.2090],
+                    name: 'Delhi Branch',
+                    address: '456 Party Plaza, Connaught Place, Delhi',
+                    phone: '+91 934 706 9367',
+                    email: 'delhi@eventpro.com'
+                },
+                bangalore: {
+                    coords: [12.9716, 77.5946],
+                    name: 'Bangalore Branch',
+                    address: '789 Event Hub, Koramangala, Bangalore',
+                    phone: '+91 934 706 9368',
+                    email: 'bangalore@eventpro.com'
+                }
+            };
+
+            // Add markers
+            const markers = {};
+            Object.entries(branches).forEach(([city, data]) => {
+                const marker = L.marker(data.coords)
+                    .bindPopup(`
+                        <div class="popup-content">
+                            <h5>${data.name}</h5>
+                            <p>${data.address}</p>
+                            <p>${data.phone}</p>
+                        </div>
+                    `)
+                    .addTo(map);
+                markers[city] = marker;
+            });
+
+            // Branch selection functionality
+            document.querySelectorAll('.branch-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const branchId = this.dataset.branch;
+                    
+                    // Update buttons
+                    document.querySelectorAll('.branch-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Update map
+                    const branch = branches[branchId];
+                    map.setView(branch.coords, 13);
+                    markers[branchId].openPopup();
+
+                    // Update branch details
+                    document.querySelectorAll('.branch-detail-card').forEach(card => card.classList.remove('active'));
+                    document.querySelector(`.branch-detail-card[data-branch="${branchId}"]`).classList.add('active');
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Quick contact button
+            const quickContactBtn = document.querySelector('.quick-contact-btn');
+            const quickContactOptions = document.querySelector('.quick-contact-options');
+            quickContactBtn.addEventListener('click', function() {
+                quickContactOptions.classList.toggle('show');
+            });
+
+            // Close quick contact options when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.quick-contact')) {
+                    quickContactOptions.classList.remove('show');
+                }
+            });
+
+            // Active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function openLoginModal() {
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+
+        function openRegisterModal() {
+            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        }
+
+        // Form validation
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    form.classList.add('was-validated');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

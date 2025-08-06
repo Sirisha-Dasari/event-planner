@@ -1,0 +1,540 @@
+.password-strength {
+    border-left: 3px solid #dee2e6;
+    padding-left: 1rem;
+}
+
+.requirement {
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.requirement i {
+    margin-right: 0.5rem;
+}
+
+.progress {
+    height: 5px !important;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 0.3s ease;
+}
+
+.form-control.is-valid,
+.form-control.is-invalid {
+    background-image: none !important;
+}
+
+.email-feedback,
+.name-feedback {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #80bdff;
+}
+
+.form-control.is-valid:focus {
+    border-color: #28a745;
+}
+
+.form-control.is-invalid:focus {
+    border-color: #dc3545;
+}
+
+/* Add smooth transitions */
+.form-control {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.email-feedback,
+.name-feedback {
+    transition: all 0.3s ease-in-out;
+}
+
+.country-code {
+    background-color: #f8f9fa;
+    border-right: none;
+    padding: 0.375rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.country-flag {
+    width: 20px;
+    height: auto;
+    border-radius: 2px;
+}
+
+#phone {
+    border-left: none;
+}
+
+#phone:focus {
+    border-left: none;
+    box-shadow: none;
+}
+
+.input-group:focus-within .country-code {
+    border-color: #80bdff;
+}
+
+.password-strength-meter {
+    transition: all 0.3s ease;
+}
+
+.invalid-feedback {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control.is-valid:focus,
+.form-control.is-invalid:focus {
+    box-shadow: none;
+}
+
+.input-group:focus-within {
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+    border-radius: 0.25rem;
+}
+
+.password-feedback-container {
+    background-color: #f8f9fa;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+.password-strength-meter {
+    margin-bottom: 1rem;
+}
+
+.requirements {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.requirement {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.requirement i {
+    width: 16px;
+}
+
+.password-suggestions {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.password-suggestions small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #6c757d;
+}
+
+.progress {
+    height: 6px;
+    margin-top: 0.5rem;
+}
+
+.caps-warning {
+    color: #ffc107;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.password-strength-text {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* Redirect Overlay */
+.redirect-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.redirect-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.redirect-title {
+    color: #28a745;
+    margin: 1rem 0;
+    font-size: 1.75rem;
+}
+
+.redirect-message {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+.redirect-progress {
+    width: 200px;
+    height: 4px;
+    background: #e9ecef;
+    border-radius: 2px;
+    margin: 1rem auto;
+    overflow: hidden;
+}
+
+.redirect-progress-bar {
+    width: 0;
+    height: 100%;
+    background: #28a745;
+    transition: width 0.3s linear;
+}
+
+.redirect-countdown {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Success Checkmark Animation */
+.success-checkmark {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+.check-icon {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border-radius: 50%;
+    box-sizing: content-box;
+    border: 4px solid #28a745;
+}
+
+.check-icon::before {
+    top: 3px;
+    left: -2px;
+    width: 30px;
+    transform-origin: 100% 50%;
+    border-radius: 100px 0 0 100px;
+}
+
+.check-icon::after {
+    top: 0;
+    left: 30px;
+    width: 60px;
+    transform-origin: 0 50%;
+    border-radius: 0 100px 100px 0;
+    animation: rotate-circle 4.25s ease-in;
+}
+
+.icon-line {
+    height: 5px;
+    background-color: #28a745;
+    display: block;
+    border-radius: 2px;
+    position: absolute;
+    z-index: 10;
+}
+
+.icon-line.line-tip {
+    top: 46px;
+    left: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+    animation: icon-line-tip 0.75s;
+}
+
+.icon-line.line-long {
+    top: 38px;
+    right: 8px;
+    width: 47px;
+    transform: rotate(-45deg);
+    animation: icon-line-long 0.75s;
+}
+
+.icon-circle {
+    top: -4px;
+    left: -4px;
+    z-index: 10;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    box-sizing: content-box;
+    border: 4px solid #28a745;
+}
+
+.icon-fix {
+    top: 8px;
+    width: 5px;
+    left: 26px;
+    z-index: 1;
+    height: 85px;
+    position: absolute;
+    transform: rotate(-45deg);
+    background-color: #fff;
+}
+
+@keyframes rotate-circle {
+    0% { transform: rotate(-45deg); }
+    5% { transform: rotate(-45deg); }
+    12% { transform: rotate(-405deg); }
+    100% { transform: rotate(-405deg); }
+}
+
+@keyframes icon-line-tip {
+    0% { width: 0; left: 1px; top: 19px; }
+    54% { width: 0; left: 1px; top: 19px; }
+    70% { width: 50px; left: -8px; top: 37px; }
+    84% { width: 17px; left: 21px; top: 48px; }
+    100% { width: 25px; left: 14px; top: 46px; }
+}
+
+@keyframes icon-line-long {
+    0% { width: 0; right: 46px; top: 54px; }
+    65% { width: 0; right: 46px; top: 54px; }
+    84% { width: 55px; right: 0px; top: 35px; }
+    100% { width: 47px; right: 8px; top: 38px; }
+}
+
+/* Password Toggle Button Styles */
+.input-group .btn-outline-secondary {
+    border-left: none;
+    transition: all 0.2s ease;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: transparent;
+    color: #0d6efd;
+}
+
+.input-group .btn-outline-secondary:focus {
+    box-shadow: none;
+}
+
+.input-group .form-control:focus + .btn-outline-secondary {
+    border-color: #86b7fe;
+}
+
+.input-group .btn-outline-secondary.clicked {
+    transform: scale(0.95);
+}
+
+/* Caps Lock Warning */
+.caps-warning {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Input Group Focus State */
+.input-group:focus-within {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-radius: 0.375rem;
+}
+
+.input-group:focus-within .btn-outline-secondary {
+    border-color: #86b7fe;
+}
+
+/* Remember Me Checkbox Styles */
+.form-check {
+    padding-left: 1.8rem;
+}
+
+.form-check-input {
+    cursor: pointer;
+    width: 1.2em;
+    height: 1.2em;
+    margin-left: -1.8rem;
+    transition: all 0.2s ease;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.form-check-label {
+    cursor: pointer;
+    user-select: none;
+    padding-top: 0.1rem;
+}
+
+/* Hover effect */
+.form-check:hover .form-check-input:not(:checked) {
+    border-color: #0d6efd;
+}
+
+/* Animation for checkbox */
+.form-check-input:checked {
+    animation: checkmark 0.2s ease-in-out;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Social Login Buttons */
+.social-login .btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-login .btn:hover:not([disabled]) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.divider span {
+    padding: 0 1rem;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/* Input Groups */
+.input-group-text {
+    background-color: transparent;
+    border-right: none;
+}
+
+.input-group .form-control {
+    border-left: none;
+}
+
+.input-group .form-control:focus {
+    border-left: none;
+    box-shadow: none;
+}
+
+/* Forgot Password Link */
+.forgot-password {
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Last Login Info */
+#lastLoginInfo {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* Login Attempts Counter */
+#loginAttempts {
+    font-size: 0.75rem;
+}
+
+/* Card Animation */
+.card {
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Button Animations */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Modal Animation */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: scale(0.95);
+}
+
+.modal.show .modal-dialog {
+    transform: scale(1);
+}
+
+/* Reset Password Form */
+#resetPasswordContainer {
+    display: none;
+}

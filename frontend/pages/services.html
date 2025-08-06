@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - EventPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-calendar-check"></i> EventPro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item d-flex">
+                        <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                        <button class="btn btn-outline-danger" id="logoutBtn" style="display: none;">Logout</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Header -->
+    <section class="services-header py-5 mt-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center" data-aos="fade-up">
+                    <h1>Our Services</h1>
+                    <p class="lead">Comprehensive event planning solutions for every occasion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section py-5">
+        <div class="container">
+            <!-- Wedding Planning -->
+            <div id="wedding" class="service-item mb-5">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <img src="../images/services/wedding.jpg" alt="Wedding Planning" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Wedding Planning</h2>
+                        <p>Create your dream wedding with our expert planning services. We handle everything from venue selection to the final send-off.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check text-primary"></i> Venue Selection & Decoration</li>
+                            <li><i class="fas fa-check text-primary"></i> Catering & Menu Planning</li>
+                            <li><i class="fas fa-check text-primary"></i> Photography & Videography</li>
+                            <li><i class="fas fa-check text-primary"></i> Entertainment & Music</li>
+                        </ul>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#weddingModal">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corporate Events -->
+            <div id="corporate" class="service-item mb-5">
+                <div class="row align-items-center flex-md-row-reverse">
+                    <div class="col-md-6">
+                        <img src="../images/services/corporate.jpg" alt="Corporate Events" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Corporate Events</h2>
+                        <p>Professional event management for your business needs. From conferences to team building events.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check text-primary"></i> Conferences & Seminars</li>
+                            <li><i class="fas fa-check text-primary"></i> Team Building Events</li>
+                            <li><i class="fas fa-check text-primary"></i> Product Launches</li>
+                            <li><i class="fas fa-check text-primary"></i> Award Ceremonies</li>
+                        </ul>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#corporateModal">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Gatherings -->
+            <div id="social" class="service-item mb-5">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <img src="../images/services/social.jpg" alt="Social Gatherings" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Social Gatherings</h2>
+                        <p>Make your special occasions memorable with our expertise. Perfect for birthdays, anniversaries, and more.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check text-primary"></i> Birthday Parties</li>
+                            <li><i class="fas fa-check text-primary"></i> Anniversary Celebrations</li>
+                            <li><i class="fas fa-check text-primary"></i> Family Reunions</li>
+                            <li><i class="fas fa-check text-primary"></i> Holiday Parties</li>
+                        </ul>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#socialModal">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section class="additional-services py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Additional Services</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4" data-aos="fade-up">
+                    <div class="service-addon card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-camera fa-2x mb-3 text-primary"></i>
+                            <h5>Photography</h5>
+                            <p>Starting from</p>
+                            <div class="addon-price">₹24,999</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-addon card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-music fa-2x mb-3 text-primary"></i>
+                            <h5>DJ & Music</h5>
+                            <p>Starting from</p>
+                            <div class="addon-price">₹19,999</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-addon card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-utensils fa-2x mb-3 text-primary"></i>
+                            <h5>Premium Catering</h5>
+                            <p>Starting from</p>
+                            <div class="addon-price">₹499/person</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-addon card h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-paint-brush fa-2x mb-3 text-primary"></i>
+                            <h5>Mehendi Artist</h5>
+                            <p>Starting from</p>
+                            <div class="addon-price">₹14,999</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Wedding Modal -->
+    <div class="modal fade" id="weddingModal" tabindex="-1" aria-labelledby="weddingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="weddingModalLabel">Wedding Planning Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../images/services/wedding.jpg" alt="Wedding Planning" class="img-fluid mb-3">
+                    <h4>Comprehensive Wedding Planning Services</h4>
+                    <p>Our wedding planning services include:</p>
+                    <ul>
+                        <li>Venue selection and booking</li>
+                        <li>Theme and décor planning</li>
+                        <li>Catering and menu selection</li>
+                        <li>Photography and videography</li>
+                        <li>Entertainment and music coordination</li>
+                        <li>Guest list management</li>
+                        <li>Timeline planning and coordination</li>
+                    </ul>
+                    <p>Contact us to start planning your perfect wedding day!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corporate Modal -->
+    <div class="modal fade" id="corporateModal" tabindex="-1" aria-labelledby="corporateModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="corporateModalLabel">Corporate Event Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../images/services/corporate.jpg" alt="Corporate Events" class="img-fluid mb-3">
+                    <h4>Professional Corporate Event Management</h4>
+                    <p>Our corporate event services include:</p>
+                    <ul>
+                        <li>Conference and seminar organization</li>
+                        <li>Team building events</li>
+                        <li>Product launches</li>
+                        <li>Award ceremonies</li>
+                        <li>Corporate meetings and workshops</li>
+                        <li>Networking events</li>
+                        <li>Corporate celebrations</li>
+                    </ul>
+                    <p>Let us help you create a successful corporate event!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Modal -->
+    <div class="modal fade" id="socialModal" tabindex="-1" aria-labelledby="socialModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="socialModalLabel">Social Gathering Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../images/services/social.jpg" alt="Social Gatherings" class="img-fluid mb-3">
+                    <h4>Memorable Social Event Planning</h4>
+                    <p>Our social gathering services include:</p>
+                    <ul>
+                        <li>Birthday parties</li>
+                        <li>Anniversary celebrations</li>
+                        <li>Family reunions</li>
+                        <li>Holiday parties</li>
+                        <li>Graduation celebrations</li>
+                        <li>Baby showers</li>
+                        <li>Retirement parties</li>
+                    </ul>
+                    <p>Let's make your next celebration unforgettable!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-section bg-dark text-light">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>EventPro</h5>
+                    <p>Making event planning simple and enjoyable</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/services.js"></script>
+</body>
+</html> 

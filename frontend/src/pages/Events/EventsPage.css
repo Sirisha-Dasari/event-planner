@@ -1,0 +1,27 @@
+.search-container {
+    margin-bottom: 2rem;
+}
+
+.search-input {
+    border-radius: 20px;
+    padding-left: 2.5rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.no-events-message {
+    text-align: center;
+    padding: 3rem;
+    color: #666;
+}
+
+.no-events-message h4 {
+    margin-bottom: 1rem;
+    color: #333;
+} 

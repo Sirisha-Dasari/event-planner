@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EventPro</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">EventPro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="events.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="create-event.html">Create Event</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Events Header -->
+    <header class="page-header bg-light py-5">
+        <div class="container">
+            <h1 class="display-4" data-aos="fade-up">Upcoming Events</h1>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search events...">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select" id="eventCategory">
+                        <option selected>All Categories</option>
+                        <option>Conferences</option>
+                        <option>Workshops</option>
+                        <option>Weddings</option>
+                        <option>Birthday Parties</option>
+                        <option>Corporate Events</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Events Grid -->
+    <section class="events-grid py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Event Card 1 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="card event-card hover-scale">
+                        <img src="../assets/images/event1.jpg" class="card-img-top" alt="Tech Conference">
+                        <div class="card-body">
+                            <div class="event-date">APR 15</div>
+                            <h5 class="card-title">Tech Conference 2024</h5>
+                            <p class="card-text">Join us for the biggest tech conference of the year.</p>
+                            <div class="event-details">
+                                <span><i class="fas fa-map-marker-alt"></i> New York</span>
+                                <span><i class="fas fa-clock"></i> 9:00 AM</span>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card event-card hover-scale">
+                        <img src="../assets/images/event2.jpg" class="card-img-top" alt="Wedding Expo">
+                        <div class="card-body">
+                            <div class="event-date">APR 20</div>
+                            <h5 class="card-title">Wedding Expo 2024</h5>
+                            <p class="card-text">Discover the latest trends in wedding planning.</p>
+                            <div class="event-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Los Angeles</span>
+                                <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card event-card hover-scale">
+                        <img src="../assets/images/event3.jpg" class="card-img-top" alt="Business Workshop">
+                        <div class="card-body">
+                            <div class="event-date">APR 25</div>
+                            <h5 class="card-title">Business Workshop</h5>
+                            <p class="card-text">Learn from industry experts about business growth.</p>
+                            <div class="event-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Chicago</span>
+                                <span><i class="fas fa-clock"></i> 2:00 PM</span>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn">Load More Events</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-secondary text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 EventPro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-decoration-none text-white me-3">Privacy Policy</a>
+                    <a href="#" class="text-decoration-none text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/your-kit-code.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/events.js"></script>
+</body>
+</html>

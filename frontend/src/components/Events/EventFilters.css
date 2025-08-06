@@ -1,0 +1,25 @@
+.filters-card {
+    position: sticky;
+    top: 20px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filters-card .form-label {
+    font-weight: 500;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.filters-card .form-select,
+.filters-card .form-control {
+    font-size: 0.9rem;
+    border-radius: 6px;
+    border-color: #ddd;
+}
+
+.filters-card .form-select:focus,
+.filters-card .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+} 

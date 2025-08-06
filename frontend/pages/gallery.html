@@ -6,15 +6,26 @@
     <title>Image Gallery</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
+        body{
+            font-family: 'poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container{
+            margin: 1rem auto;
+        }
         .gallery {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* Set to 2 images per row */
+            grid-template-columns: repeat(2, 1fr); 
             gap: 10px;
             padding: 20px;
         }
         @media (min-width: 768px) {
             .gallery {
-                grid-template-columns: repeat(3, 1fr); /* Change to 3 images per row on larger screens */
+                grid-template-columns: repeat(3, 1fr);
             }
         }
         .gallery img {
@@ -22,22 +33,32 @@
             height: auto;
             border-radius: 8px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(0.9);
         }
         h1 {
-            color: rgb(171, 171, 238); /* Set title color to blue */
+            color: #4e73df; 
+            font-weight: 700;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 2.5rem;
+            font-family: 'Poppins', sans-serif;
         }
     </style>
 </head>
 <body>
-    <h1 class="text-center my-4">Image Gallery</h1>
-    <div class="gallery">
-        <img src="../images/services/wedding.jpg" alt="Wedding Planning">
-        <img src="../images/services/corporate.jpg" alt="Corporate Events">
-        <img src="../images/services/social.jpg" alt="Social Gatherings">
-        <img src="../images/about/about-hero.jpg" alt="About Us Hero">
-        <img src="../images/about/company-values.jpg" alt="Our Company Values">
-        <img src="../images/events/event1.jpg" alt="Tech Conference">
-        <!-- Add more images as needed -->
+    <div class="container">
+        <h1>Gallery</h1>
+        <div class="gallery">
+            <img src="../images/services/wedding.jpg" alt="Wedding Planning">
+            <img src="../images/services/corporate.jpg" alt="Corporate Events">
+            <img src="../images/services/social.jpg" alt="Social Gatherings">
+            <img src="../images/about/about-hero.jpg" alt="About Us Hero">
+            <img src="../images/about/company-values.jpg" alt="Our Company Values">
+            
+        </div>
     </div>
 </body>
 </html>

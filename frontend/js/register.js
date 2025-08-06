@@ -133,25 +133,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
             console.log('Server response:', data);
 
-            if (!response.ok) {
+            // Show animated success message
+            console.log(response.status, response.ok, data);
+            if(response.ok){
+                await Swal.fire({
+                    title: 'Registration Successful!',
+                    text: 'You will be redirected to the login page shortly.',
+                    icon: 'success',
+                    showConfirmButton: false,
+                    timer: 2000,
+                    timerProgressBar: true,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                window.location.href = '../pages/login.html';
+                return;
+            }
+            else{
                 throw new Error(data.message || 'Registration failed');
             }
-
-            // Show animated success message
-            await Swal.fire({
-                title: 'Registration Successful!',
-                text: 'You will be redirected to the login page shortly.',
-                icon: 'success',
-                showConfirmButton: false,
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-
-            // Redirect to login page
-            window.location.href = '../pages/login.html';
 
         } catch (error) {
             console.error('Registration error:', error);

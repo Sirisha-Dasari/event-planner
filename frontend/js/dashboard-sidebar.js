@@ -3,20 +3,22 @@ class DashboardSidebar {
         this.sidebar = document.getElementById('sidebar');
         this.sidebarCollapse = document.getElementById('sidebarCollapse');
         this.content = document.getElementById('content');
+
+        // Bind the outside click handler
+        this.boundHandleOutsideClick = this.handleOutsideClick.bind(this);
+
         this.initializeSidebar();
     }
 
     initializeSidebar() {
-        // Add ARIA attributes for accessibility
         this.sidebar.setAttribute('aria-expanded', 'true');
         this.sidebarCollapse?.setAttribute('aria-label', 'Toggle Sidebar');
 
-        // Toggle sidebar
-        this.sidebarCollapse?.addEventListener('click', () => {
+        this.sidebarCollapse?.addEventListener('click', (e) => {
+            e.stopPropagation(); // Prevent immediate outside click
             this.toggleSidebar();
         });
 
-        // Add hover animations for sidebar items
         document.querySelectorAll('.components li a').forEach(item => {
             item.addEventListener('mouseenter', () => {
                 item.classList.add('hovered');
@@ -24,56 +26,63 @@ class DashboardSidebar {
             item.addEventListener('mouseleave', () => {
                 item.classList.remove('hovered');
             });
+            item.addEventListener('click', (e) => this.handleNavigation(e));
         });
 
-        // Handle navigation items
-        document.querySelectorAll('.components li a').forEach(item => {
-            item.addEventListener('click', (e) => {
-                this.handleNavigation(e);
-            });
-        });
-
-        // Handle logout
         document.getElementById('logoutBtn')?.addEventListener('click', () => {
             this.handleLogout();
         });
 
-        // Handle responsive behavior
         this.handleResponsive();
     }
 
     toggleSidebar() {
+        const isActive = this.sidebar.classList.contains('active');
         this.sidebar.classList.toggle('active');
         this.content.classList.toggle('active');
         this.sidebar.style.transition = 'all 0.3s ease-in-out';
         this.content.style.transition = 'all 0.3s ease-in-out';
+
+        if (!isActive) {
+            // Now open – listen for outside click
+            document.addEventListener('click', this.boundHandleOutsideClick);
+        } else {
+            // Now closed – remove listener
+            document.removeEventListener('click', this.boundHandleOutsideClick);
+        }
+    }
+
+    handleOutsideClick(event) {
+        const isClickInsideSidebar = this.sidebar.contains(event.target);
+        const isClickOnToggle = this.sidebarCollapse.contains(event.target);
+
+        if (!isClickInsideSidebar && !isClickOnToggle) {
+            this.sidebar.classList.remove('active');
+            this.content.classList.remove('active');
+            document.removeEventListener('click', this.boundHandleOutsideClick);
+        }
     }
 
     handleNavigation(e) {
         e.preventDefault();
-        
-        // Remove active class from all items
+
         document.querySelectorAll('.components li').forEach(item => {
             item.classList.remove('active');
         });
 
-        // Add active class to clicked item
         e.target.closest('li').classList.add('active');
 
-        // Handle page navigation
         const page = e.target.dataset.page;
         if (page) {
             this.navigateToPage(page);
         }
 
-        // Close sidebar on mobile after navigation
         if (window.innerWidth <= 768) {
             this.sidebar.classList.add('active');
         }
     }
 
     navigateToPage(page) {
-        // Add your page navigation logic here
         console.log(`Navigating to ${page}`);
     }
 
@@ -87,7 +96,6 @@ class DashboardSidebar {
             cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
-                // Clear storage and redirect to login
                 localStorage.clear();
                 sessionStorage.clear();
                 window.location.href = 'login.html';
@@ -104,9 +112,8 @@ class DashboardSidebar {
         };
 
         window.addEventListener('resize', handleResize);
-        handleResize(); // Initial check
+        handleResize();
     }
 }
 
-// Initialize sidebar
 const dashboardSidebar = new DashboardSidebar();
